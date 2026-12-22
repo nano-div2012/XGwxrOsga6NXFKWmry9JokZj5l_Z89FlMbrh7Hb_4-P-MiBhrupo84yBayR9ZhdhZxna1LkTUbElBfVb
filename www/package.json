@@ -1,0 +1,8 @@
+{
+  "name": "azkasikecilxzz-cpanel-central",
+  "version": "8.0.0",
+  "private": true,
+  "description": "Backend pusat Azka Cpanel (tanpa dependency, data di file)",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}

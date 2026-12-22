@@ -1,0 +1,12 @@
+CHECKLIST V6.1
+[OK KODE] Register/login, bcrypt, JWT, PostgreSQL
+[OK KODE] Owner/Reseller/Customer dan batas akses akun
+[OK KODE] Owner melihat semua akun; Reseller hanya akun turunannya
+[OK KODE] Create Pterodactyl user/server lewat PTLA
+[OK KODE] Kredensial Pterodactyl pribadi dapat dilihat oleh pemilik akun
+[OK KODE] PTLC diverifikasi, dienkripsi, dan dipakai untuk API Client
+[OK KODE] Power start/stop/restart, resource, console command
+[OK KODE] CORS konfigurabel, rate limit, ownership checks, health check database + PTLA
+[PERLU KONFIGURASI] Domain, PostgreSQL, PTLA, Egg/Nest/Location/Allocation, environment Egg
+[PERLU UJI LIVE] Create server, resource allocation, PTLC dan power actions di panel nyata
+[BELUM] WebSocket console live, payment gateway, lisensi APK, saldo reseller, APK release test

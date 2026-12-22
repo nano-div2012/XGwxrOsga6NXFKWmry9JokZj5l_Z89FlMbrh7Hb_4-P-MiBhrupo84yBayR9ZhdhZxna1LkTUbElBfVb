@@ -1,0 +1,57 @@
+CARA MENJALANKAN (V8.3) — SATU SERVER, SEMUA PERANGKAT
+=======================================================
+0) CATATAN: Domain, PTLA, PTLC, Nest, Egg, Location disimpan di SERVER dan otomatis
+   berlaku untuk SEMUA akun & SEMUA perangkat. Cukup diisi SEKALI, lewat ENV.txt
+   ATAU lewat aplikasi (Login Dev -> menu Token/Konfigurasi -> Verifikasi & Simpan).
+   Isi dari aplikasi menggantikan ENV.txt dan tidak hilang saat restart.
+
+1) ISI ENV.txt  (buka dengan Notepad / nano)
+   PTLA, PTLC, DOMAIN = data panel Pterodactyl-mu
+   OWNER_PASSWORD     = GANTI dengan password kuat
+   PTERO_NEST_ID / PTERO_EGG_ID / PTERO_LOCATION_ID / PTERO_EMAIL_DOMAIN = sesuai panelmu
+
+2) JALANKAN
+   Android (Termux) :  pkg install nodejs unzip -y
+                       unzip AZKASIKECILXZZ-CREATE-PANEL-V8.3-RUN.zip -d azka && cd azka
+                       sh start.sh
+   Windows          :  instal Node.js, lalu klik dua kali start.bat
+   VPS / Linux      :  sh start.sh      (agar jalan terus: pm2 start server.js --name azka)
+   Panel Pterodactyl:  egg Node.js, startup file = server.js
+
+2b) PTERODACTYL: port otomatis diambil dari tab Network (jangan isi PORT di ENV.txt).
+    Startup file = server.js.
+
+3) BUKA DI PERANGKAT LAIN
+   Setelah jalan, terminal menampilkan alamat seperti  http://192.168.1.5:3000
+   - Satu WiFi : buka alamat itu di HP lain (login Owner: Azkasikecilxzz).
+   - Beda jaringan / dari mana saja : server harus punya alamat internet
+     (VPS/hosting, atau tunnel gratis misalnya Cloudflare Tunnel:
+      cloudflared tunnel --url http://localhost:3000 ). Alamat https yang
+      muncul itulah yang dibuka di semua HP.
+   Aplikasi yang dibuka dari alamat server itu otomatis tersambung.
+   Untuk APK / file lokal: pengaturan server KHUSUS DEVELOPER.
+   Cara 1 (disarankan): isi alamat server di index.html baris 7 (azka-api-base) sebelum
+   dibuat APK, sehingga semua pengguna otomatis tersambung tanpa mengatur apa pun.
+   Cara 2: di layar login ketuk "Login Dev", isi PIN, lalu "Atur Server"; atau dari
+   Developer Dashboard -> Atur Alamat Server. Pengguna biasa tidak bisa mengubahnya.
+   PIN bawaan 123890 — GANTI lewat DEV_PIN di ENV.txt.
+
+4) CEK  : buka  alamat-server/api/health  -> "ready": true artinya panel tersambung.
+
+CATATAN
+- Semua akun ada di folder data/ . Jangan dihapus; backup data/db.json.
+- Jika HP/PC yang menjalankan mati, aplikasi tidak bisa login di perangkat lain.
+  Untuk pemakaian terus-menerus, pakai VPS atau hosting.
+
+
+PENCARIAN LAGU PENUH (YouTube)
+==============================
+Pencarian di Panel Musik memakai YouTube Data API v3 (gratis). Kuncinya diisi SEKALI oleh Developer
+dan berlaku untuk semua akun/perangkat. Lagu diputar penuh lewat pemutar resmi YouTube.
+1) https://console.cloud.google.com -> buat project.
+2) APIs & Services -> Library -> "YouTube Data API v3" -> Enable.
+3) Credentials -> Create credentials -> API key -> salin.
+4) Aplikasi: Login Dev -> Developer Dashboard -> kartu "Pencarian Lagu Penuh" -> tempel -> Verifikasi & Simpan.
+   (atau isi YT_API_KEY di ENV.txt)
+Kuota gratis 10.000 unit/hari = sekitar 100 pencarian/hari (hasil di-cache 10 menit).
+Tanpa kunci, tab Dari HP dan Link tetap bisa memutar lagu penuh.

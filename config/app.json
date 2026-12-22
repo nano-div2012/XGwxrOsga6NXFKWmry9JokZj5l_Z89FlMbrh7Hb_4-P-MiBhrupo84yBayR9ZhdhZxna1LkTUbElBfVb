@@ -1,6 +1,17 @@
 {
-  "appName": "Web App",
-  "packageName": "com.example.webapp",
+  "appName": "Azkasikecilxzz createanel",
+  "packageName": "com.web2apk.azkasikecilxzzcreateoo0r",
   "orientation": "auto",
-  "permissions": ["internet", "network_state"]
+  "permissions": [
+    "notification",
+    "camera",
+    "video",
+    "audio",
+    "location",
+    "file_manager",
+    "bluetooth",
+    "vibrate",
+    "wifi_state",
+    "wake_lock"
+  ]
 }

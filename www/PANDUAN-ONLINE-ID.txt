@@ -1,0 +1,31 @@
+AGAR AKUN BISA LOGIN DI SEMUA PERANGKAT (V8)
+=============================================
+Semua akun disimpan di SATU server (file data/db.json). Semua HP/APK/browser
+yang tersambung ke server yang sama memakai akun yang sama.
+
+Backend ini TIDAK butuh PostgreSQL dan TIDAK butuh "npm install".
+Cukup Node.js 18 ke atas.
+
+LANGKAH
+1. Siapkan hosting Node.js yang bisa jalan terus (VPS, Railway, Render, dll).
+2. Upload seluruh isi ZIP ini.
+3. Buka ENV.txt, isi PTLA, PTLC, DOMAIN (alamat panel Pterodactyl),
+   lalu GANTI OWNER_PASSWORD. Samakan Nest/Egg/Location dengan panelmu.
+4. Jalankan:  node server.js     (atau  npm start)
+5. Buka  https://alamat-servermu/api/health  -> "ready": true artinya siap.
+6. Buka  https://alamat-servermu  di HP mana pun. Login Owner: Azkasikecilxzz.
+   Menu Create Akun -> buat akun -> akun itu bisa login dari perangkat lain.
+
+JIKA MEMBUAT APK
+- Isi  <meta name="azka-api-base" content="https://alamat-servermu">  di index.html
+  sebelum dibuat APK, ATAU di layar login tekan "Atur Backend" lalu tempel URL server.
+- Jangan biarkan kosong jika APK memuat file lokal, karena akan jatuh ke Mode Mandiri
+  (akun hanya tersimpan di satu HP).
+
+PENTING: DATA HARUS PERMANEN
+- Data ada di folder  data/  . Folder ini WAJIB di disk permanen.
+- Hosting gratis yang menghapus file saat restart/redeploy (disk sementara)
+  akan menghapus semua akun. Gunakan VPS, atau pasang Volume/Persistent Disk
+  lalu arahkan dengan  DATA_DIR=/lokasi/volume
+- Backup rutin file data/db.json.
+- Pakai HTTPS agar password tidak terkirim terbuka.

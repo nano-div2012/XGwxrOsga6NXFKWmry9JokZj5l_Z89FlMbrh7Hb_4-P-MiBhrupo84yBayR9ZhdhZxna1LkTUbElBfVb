@@ -1,0 +1,24 @@
+PANDUAN DEPLOY — LIHAT PANDUAN-ONLINE-ID.txt (V8, tanpa PostgreSQL)
+
+A. BACKEND ONLINE
+1. Siapkan VPS/hosting Node.js 18+ dan PostgreSQL.
+2. Upload seluruh folder project ke server.
+3. Buat .env dari .env.example dan isi semua nilai rahasia/ID Pterodactyl.
+4. Jalankan npm install lalu npm start (atau deploy Dockerfile).
+5. Pasang reverse proxy HTTPS ke port 3000.
+6. Buka /api/health; status ready harus true.
+7. Buat akun customer dari halaman login atau login Owner menggunakan kredensial
+   yang sudah disiapkan melalui environment server.
+
+B. APK ANDROID
+1. Pastikan backend dapat dibuka melalui HTTPS dari browser HP.
+2. Ubah konfigurasi URL website di pembuat APK agar memuat domain backend,
+   bukan file HTML offline lokal. Jika pembuat APK hanya mengemas ZIP lokal,
+   pilih mode website/URL atau WebView remote bila tersedia.
+3. Build APK dan instal di HP uji.
+4. Uji register customer baru, logout/login, lalu buat server uji.
+5. Uji akun customer kedua dan pastikan daftar server akun pertama tidak terlihat.
+
+PENTING
+APK hanya antarmuka. Database dan Pterodactyl API berjalan di backend pusat.
+Jangan menyertakan file .env atau kredensial API dalam ZIP publik/APK.
